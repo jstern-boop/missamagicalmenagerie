@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miss A's Magical Menagerie</title>
+<meta name="description" content="Handcrafted crochet gnomes, friends and custom creations by Adriana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* REDESIGN DRAFT (not published). Inspired by the layout patterns of justdutch.us and sewsewcrochet.com:
+   a sticky header with a clear nav, a full-width hero, a collections row, a product grid with
+   clear name, price and button on each card, a custom-order band, and a newsletter block. */
+:root{
+  --cream:#fbf7ee; --paper:#ffffff; --ink:#2b2a24; --muted:#6b6856;
+  --moss:#4f6b2f; --moss-deep:#33461d; --sun:#e9a92b; --sky:#7fa6cf; --sky-pale:#e8f0f8;
+  --line:#e6dfcd; --radius:18px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 Quicksand,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0 0 var(--s3);text-wrap:balance}
+h1{font-size:clamp(38px,5.5vw,62px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px}
+p{margin:0 0 var(--s4)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s6)}
+.section{padding:var(--s16) 0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:var(--s2)}
+.lead{font-size:18px;color:var(--muted);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s6);border-radius:999px;font:inherit;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--moss);color:#fff}
+.btn-primary:hover{background:var(--moss-deep)}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* top bar */
+.topbar{background:var(--moss-deep);color:#f4f0e3;font-size:14px;text-align:center;padding:var(--s2) var(--s4)}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(251,247,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);min-height:76px}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none}
+.brand b{font-family:Fredoka,sans-serif;font-size:20px;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:13px}
+.nav{display:flex;gap:var(--s1);align-items:center}
+.nav a{padding:var(--s2) var(--s3);border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.nav a:hover{background:var(--sky-pale)}
+.nav a[aria-current]{background:var(--sky-pale)}
+.menu-toggle{display:none;min-height:44px;padding:0 var(--s4);border-radius:999px;border:2px solid var(--line);background:transparent;font:inherit;font-weight:800;color:inherit;cursor:pointer}
+@media (max-width:900px){
+  .menu-toggle{display:inline-flex;align-items:center}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);flex-direction:column;align-items:stretch;padding:var(--s4) var(--s6) var(--s6);border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:var(--s3) var(--s4)}
+}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--sky-pale),var(--cream));padding:var(--s16) 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s12);align-items:center}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s8)}
+.hero-points{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);list-style:none;padding:0;margin:var(--s8) 0 0;font-weight:700;font-size:15px}
+.hero-points li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:var(--s2);vertical-align:middle}
+.hero-media{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#c8a26a;box-shadow:0 24px 48px rgba(40,40,20,.18)}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;left:var(--s4);bottom:var(--s4);background:var(--paper);border-radius:var(--radius);padding:var(--s3) var(--s4);box-shadow:0 10px 24px rgba(0,0,0,.14);max-width:70%}
+.hero-badge b{font-family:Fredoka,sans-serif;display:block}
+.hero-badge span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:var(--s8)}.hero-media{aspect-ratio:4/3}}
+
+/* collections */
+.collections{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+.collection{position:relative;display:block;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;background:var(--moss)}
+.collection img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.collection:hover img{transform:scale(1.04)}
+.collection span{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s4);font-family:Fredoka,sans-serif;font-size:20px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+@media (max-width:900px){.collections{grid-template-columns:repeat(2,1fr)}}
+
+/* product grid */
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s8)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6)}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+.product:hover{box-shadow:0 14px 30px rgba(40,40,20,.10);transform:translateY(-2px)}
+.product-media{position:relative;aspect-ratio:1/1;background:var(--sky-pale)}
+.product-media img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:var(--s3);left:var(--s3);background:var(--sun);color:var(--ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.product-body{padding:var(--s4) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.product-body p{color:var(--muted);font-size:15px;margin:0}
+.product-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-top:var(--s3)}
+.price{font-weight:800}
+.btn-small{min-height:42px;padding:0 var(--s4);font-size:15px;background:var(--ink);color:#fff}
+.btn-small:hover{background:var(--moss-deep)}
+.note{font-size:14px;color:var(--muted);margin-top:var(--s6)}
+@media (max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.products{grid-template-columns:1fr}}
+
+/* custom band */
+.custom{background:var(--moss);color:#fbf7ea}
+.custom .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s12);align-items:center}
+.custom .eyebrow{color:#f1d38a}
+.custom .lead{color:#e9e6d6}
+.custom-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.custom-steps li{background:rgba(255,255,255,.08);border-radius:var(--radius);padding:var(--s4) var(--s6)}
+.custom-steps b{font-family:Fredoka,sans-serif;display:block;font-size:18px;margin-bottom:2px}
+@media (max-width:860px){.custom .wrap{grid-template-columns:1fr;gap:var(--s8)}}
+
+/* shows and about */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);align-items:center}
+.split img{border-radius:28px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.event{border-left:4px solid var(--sun);padding:var(--s2) 0 var(--s2) var(--s4);margin-bottom:var(--s4)}
+.event b{display:block}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:var(--s8)}}
+
+/* newsletter + contact */
+.signup{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:var(--s12);display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);align-items:center}
+.signup-form{display:flex;gap:var(--s2);flex-wrap:wrap}
+.signup-form input{flex:1 1 220px;min-height:48px;padding:0 var(--s4);border-radius:999px;border:2px solid var(--line);font:inherit;background:var(--cream)}
+.signup-form input:focus{outline:none;border-color:var(--sky)}
+@media (max-width:860px){.signup{grid-template-columns:1fr;padding:var(--s6)}}
+
+/* footer */
+.site-footer{background:var(--ink);color:#e9e6d6;padding:var(--s12) 0 var(--s8);font-size:15px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s8)}
+.site-footer a{text-decoration:none;display:block;padding:3px 0}
+.site-footer a:hover{text-decoration:underline}
+.site-footer h3{font-size:16px;color:#fff;font-family:Quicksand,sans-serif;font-weight:800;margin-bottom:var(--s3)}
+.copy{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#bdb8a6}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Handmade crochet by Adriana &middot; Custom orders welcome</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Miss A's Magical Menagerie, home">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="17" fill="#7fa6cf"/><path d="M8 20c8 2 20 2 28-4M6 28c10 3 22 2 32-6M10 36c8 1 18-1 26-8M16 11c4 9 4 22 0 31M27 9c3 10 3 23-3 33" stroke="#fffaf1" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M36 14l9-9" stroke="#e9a92b" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="5" r="2.4" fill="#e9a92b"/></svg>
+      <span><b>Miss A's Magical Menagerie</b><small>Handcrafted crochet</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#custom">Custom orders</a>
+      <a href="#shows">Shows</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Handmade by Adriana</p>
+        <h1>Crochet friends with a little magic.</h1>
+        <p class="lead">Gnomes, dragons, mermaids and weighted buddies, each one stitched by hand. Choose a favorite from the shop or ask for something made just for you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Shop the collection</a>
+          <a class="btn btn-ghost" href="#custom">Ask about a custom piece</a>
+        </div>
+        <ul class="hero-points">
+          <li>Every piece handmade</li>
+          <li>Custom orders welcome</li>
+          <li>Order online</li>
+        </ul>
+      </div>
+      <figure class="hero-media" style="margin:0">
+        <img src="../img/walter-squirrel.jpg" alt="Grey crocheted squirrel wearing a green hat and scarf" width="800" height="1000">
+        <figcaption class="hero-badge"><b>Walter the Squirrel</b><span>One-of-a-kind, in a cozy hat and scarf</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop by collection</p>
+          <h2 id="collections-title">Find your next friend</h2>
+        </div>
+      </div>
+      <div class="collections">
+        <a class="collection" href="#shop"><img src="../img/dragons.jpg" alt="Blue and purple crocheted dragon plushies"><span>Dragons</span></a>
+        <a class="collection" href="#shop"><img src="../img/mermaid.jpg" alt="Crocheted mermaid doll with long purple and teal yarn hair"><span>Mermaids</span></a>
+        <a class="collection" href="#shop"><img src="../img/weighted-buddy.jpg" alt="Orange crocheted bunny Weighted Buddy with a name tag"><span>Weighted Buddies</span></a>
+        <a class="collection" href="#shop"><img src="../img/keychains.jpg" alt="Crocheted giraffe keychains on metal clasps"><span>Keychains</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shop" aria-labelledby="shop-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The shop</p>
+          <h2 id="shop-title">Bestsellers and new friends</h2>
+        </div>
+        <p class="lead" style="margin:0;max-width:24em">Prices are placeholders until Adriana confirms them.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-media"><span class="tag">New</span><img src="../img/weighted-buddy.jpg" alt="Orange crocheted bunny Weighted Buddy with a name tag" loading="lazy"></div>
+          <div class="product-body"><h3>Weighted Buddies</h3><p>Cuddly friends with a comforting weight, each with a name. Meet Benjamin the Bunny, shown here with his name tag.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+        <article class="product">
+          <div class="product-media"><img src="../img/dragons.jpg" alt="Blue and purple crocheted dragon plushies" loading="lazy"></div>
+          <div class="product-body"><h3>Dragon Plushies</h3><p>Big, squishy dragons in bold colors with soft spikes down their backs.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+        <article class="product">
+          <div class="product-media"><img src="../img/mermaid.jpg" alt="Crocheted mermaid doll with long purple and teal yarn hair" loading="lazy"></div>
+          <div class="product-body"><h3>Mermaid Dolls</h3><p>Long, flowing yarn hair in colors that look like the sea.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+        <article class="product">
+          <div class="product-media"><img src="../img/walter-squirrel.jpg" alt="Grey crocheted squirrel wearing a green hat and scarf" loading="lazy"></div>
+          <div class="product-body"><h3>Walter the Squirrel</h3><p>A one-of-a-kind squirrel in a cozy hat and scarf.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+        <article class="product">
+          <div class="product-media"><img src="../img/crab.jpg" alt="Red crocheted crab plushie" loading="lazy"></div>
+          <div class="product-body"><h3>Crab Plushie</h3><p>A bright red, extra-squishy new friend.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+        <article class="product">
+          <div class="product-media"><img src="../img/canvas-bags.jpg" alt="Canvas tote and pouch with crocheted sunflower appliques" loading="lazy"></div>
+          <div class="product-body"><h3>Embellished Canvas Bags</h3><p>Canvas totes and zip pouches decorated with crocheted sunflowers.</p><div class="product-foot"><span class="price">Price TBD</span><a class="btn btn-small" href="#custom">Ask about it</a></div></div>
+        </article>
+      </div>
+      <p class="note">Each "Ask about it" button will open a secure checkout once prices are confirmed. Photos are from Adriana's Instagram.</p>
+    </div>
+  </section>
+
+  <section class="section custom" id="custom" aria-labelledby="custom-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Custom orders</p>
+        <h2 id="custom-title">Your colors, your idea.</h2>
+        <p class="lead">Dreaming of a specific animal, a favorite character or a gift for someone special? Tell Adriana what you have in mind and she will stitch it up for you.</p>
+        <a class="btn btn-primary" href="#contact" style="background:#fff;color:var(--moss-deep)">Start a custom request</a>
+      </div>
+      <ol class="custom-steps">
+        <li><b>1. Tell us the idea</b>Colors, size and any picture you love.</li>
+        <li><b>2. Get a quote</b>Adriana replies with a price before anything is made.</li>
+        <li><b>3. Watch it come together</b>Each piece is stitched by hand, start to finish.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="shows" aria-labelledby="shows-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Find us in person</p>
+        <h2 id="shows-title">Craft fairs and shows</h2>
+        <p class="lead">Come see the pieces in person and meet Adriana.</p>
+        <div class="event"><b>Argyle Craft Fair</b>Past event (Oct 11). Add the next date when confirmed.</div>
+        <p class="note">Add upcoming dates here as they are confirmed.</p>
+      </div>
+      <img src="../img/fair-turtles.jpg" alt="Crocheted turtle plushies on Adriana's table at a craft fair" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="signup">
+        <div>
+          <p class="eyebrow">About Adriana</p>
+          <h2 id="about-title">Hand-stitched, one friend at a time.</h2>
+          <p class="lead">Every Miss A's Magical Menagerie piece is crocheted by hand. Ask a question, request a custom friend or sign up to hear about new arrivals and fair dates.</p>
+        </div>
+        <form class="signup-form" onsubmit="return false" aria-label="Sign up for updates">
+          <label for="email" class="sr-only" style="position:absolute;left:-9999px">Email address</label>
+          <input id="email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Sign me up</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Miss A's Magical Menagerie</h3>
+        <p>Handcrafted crochet gnomes, friends and custom creations by Adriana.</p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <a href="#shop">Bestsellers</a>
+        <a href="#collections">Collections</a>
+        <a href="#custom">Custom orders</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <span>Email to be added</span>
+        <a href="#shows">Shows</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+    <p class="copy">Demo redesign. Contact details, prices and photos to be confirmed with Adriana.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle only. No user input is written into the page.
+  (function () {
+    var btn = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('site-nav');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>
